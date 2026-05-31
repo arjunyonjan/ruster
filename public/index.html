@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ruster</title>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Google Sans', system-ui, -apple-system, sans-serif;
+            background: #f8f9fa;
+            color: #202124;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            background: #1e1e2e;
+            color: #e8eaed;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 32px 24px; }
+        
+        /* Navbar */
+        .navbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e8eaed;
+            padding: 12px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        body.dark .navbar {
+            background: #2d2d2d;
+            border-bottom-color: #3c4043;
+        }
+        .navbar-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo .material-symbols-outlined {
+            font-size: 32px;
+            color: #1a73e8;
+        }
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        body.dark .logo h1 {
+            background: linear-gradient(135deg, #8ab4f8, #aecbfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 8px 20px;
+            border-radius: 24px;
+            border: none;
+            font-family: 'Google Sans', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: #1a73e8;
+            color: white;
+        }
+        .btn-primary:hover { background: #1765cc; transform: scale(1.02); }
+        .btn-secondary {
+            background: #f1f3f4;
+            color: #202124;
+        }
+        body.dark .btn-secondary {
+            background: #3c4043;
+            color: #e8eaed;
+        }
+        .btn-secondary:hover { opacity: 0.8; }
+        .btn-icon {
+            background: transparent;
+            padding: 8px;
+            border-radius: 50%;
+        }
+        
+        /* Cards */
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03), 0 1px 1px rgba(0,0,0,0.02);
+            transition: background 0.3s, box-shadow 0.2s;
+        }
+        body.dark .card {
+            background: #2d2d2d;
+        }
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        /* Form elements */
+        input, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            font-family: 'Google Sans Mono', monospace;
+            font-size: 14px;
+            border: 1px solid #dadce0;
+            border-radius: 16px;
+            background: #ffffff;
+            transition: all 0.2s;
+            outline: none;
+        }
+        body.dark input, body.dark textarea {
+            background: #1e1e2e;
+            border-color: #3c4043;
+            color: #e8eaed;
+        }
+        input:focus, textarea:focus {
+            border-color: #1a73e8;
+            box-shadow: 0 0 0 2px rgba(26,115,232,0.2);
+        }
+        
+        /* Shortcut items */
+        .shortcut-item {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            transition: background 0.3s;
+        }
+        body.dark .shortcut-item {
+            background: #1e1e2e;
+        }
+        .shortcut-alias {
+            font-family: monospace;
+            font-weight: 600;
+            background: #e8f0fe;
+            color: #1a73e8;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        body.dark .shortcut-alias {
+            background: #3c4043;
+            color: #8ab4f8;
+        }
+        
+        /* Headings */
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        hr {
+            margin: 24px 0;
+            border: none;
+            border-top: 1px solid #e8eaed;
+        }
+        body.dark hr {
+            border-top-color: #3c4043;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-content">
+            <div class="logo">
+                <span class="material-symbols-outlined">terminal</span>
+                <h1>Ruster</h1>
+            </div>
+            <button onclick="toggleDark()" class="btn btn-secondary">
+                <span class="material-symbols-outlined">dark_mode</span>
+                Theme
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2><span class="material-symbols-outlined">edit_note</span> Add / Edit Shortcut</h2>
+            <input type="text" id="alias" placeholder="Alias (e.g., g, thanks, sig)" class="mb-3">
+            <textarea id="value" rows="4" placeholder="Expansion text (URL, code, email signature...)" class="mb-3"></textarea>
+            <div class="flex gap-2" style="display: flex; gap: 12px;">
+                <button onclick="addShortcut()" class="btn btn-primary">
+                    <span class="material-symbols-outlined">add_circle</span> Add / Update
+                </button>
+                <button onclick="clearForm()" class="btn btn-secondary">
+                    <span class="material-symbols-outlined">clear</span> Clear
+                </button>
+            </div>
+        </div>
+
+        <h2><span class="material-symbols-outlined">list_alt</span> Your Shortcuts</h2>
+        <div id="shortcuts"></div>
+    </div>
+
+    <script>
+        function toggleDark() {
+            document.body.classList.toggle('dark');
+            localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+        }
+        if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+
+        let editingAlias = null;
+
+        function clearForm() {
+            document.getElementById('alias').value = '';
+            document.getElementById('value').value = '';
+            editingAlias = null;
+        }
+
+        function editShortcut(alias, value) {
+            document.getElementById('alias').value = alias;
+            document.getElementById('value').value = value;
+            editingAlias = alias;
+            document.getElementById('alias').focus();
+        }
+
+        function loadShortcuts() {
+            fetch('/api/shortcuts').then(r => r.json()).then(data => {
+                const container = document.getElementById('shortcuts');
+                if (Object.keys(data).length === 0) {
+                    container.innerHTML = '<div class="card" style="text-align: center; color: #5f6368;">No shortcuts yet. Add one above!</div>';
+                    return;
+                }
+                container.innerHTML = Object.entries(data).map(([alias, value]) => `
+                    <div class="shortcut-item">
+                        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                            <span class="shortcut-alias">${escapeHtml(alias)}</span>
+                            <span class="material-symbols-outlined" style="font-size: 18px; color: #5f6368;">arrow_forward</span>
+                            <span class="text-sm break-all" style="font-family: monospace; font-size: 13px;">${escapeHtml(value.substring(0, 80))}${value.length > 80 ? '...' : ''}</span>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button onclick="editShortcut('${escapeHtml(alias)}', \`${escapeHtml(value)}\`)" class="btn btn-secondary" style="padding: 6px 12px;">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+                            </button>
+                            <button onclick="deleteShortcut('${escapeHtml(alias)}')" class="btn btn-secondary" style="padding: 6px 12px; background: #fce8e6; color: #c5221f;">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            });
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        function addShortcut() {
+            const alias = document.getElementById('alias').value.trim();
+            const value = document.getElementById('value').value;
+            if (!alias || !value) { alert('Please fill both fields'); return; }
+            fetch('/api/shortcuts', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({alias, value})
+            }).then(() => { clearForm(); loadShortcuts(); });
+        }
+
+        function deleteShortcut(alias) {
+            if (confirm('Delete "' + alias + '"?')) {
+                fetch('/api/shortcuts/' + alias, {method: 'DELETE'}).then(() => loadShortcuts());
+            }
+        }
+
+        loadShortcuts();
+        setInterval(loadShortcuts, 3000);
+    </script>
+</body>
+</html>
